@@ -33,14 +33,13 @@ h1{font-size:clamp(52px,8.6vw,124px);letter-spacing:-.055em;line-height:.95}
 section{padding:clamp(56px,8vw,112px) var(--g)}
 h2{font-size:clamp(38px,5vw,68px)}
 .meta{margin-top:14px;font-size:17px}
-.lead{font-size:clamp(22px,2.3vw,32px);line-height:1.25;letter-spacing:-.02em;font-weight:500;max-width:24em;margin-top:28px;text-wrap:pretty}
 h3{font-size:23px;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
 .cta{display:inline-block;margin-top:28px;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}.cta:hover{background:#333}
 
 /* the demo */
 .demo{margin-top:clamp(36px,5vw,56px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--wash)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff;font-size:16px}
-.top b{font-weight:600}.top span{flex:1}
+.top .logo{display:block}.ai small img{display:block}.top span{flex:1}
 button{font:500 16px Geist,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}button:hover{border-color:#999}
 #play{margin-left:auto;background:var(--ink);color:#fff;border-color:var(--ink)}#play:hover{background:#333}
 .app{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
@@ -57,9 +56,7 @@ svg .n{transition:opacity .5s}svg .off{opacity:0}
 .box{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;color:#777;font-size:15px}
 .note{padding:10px 16px 16px;font-size:14px;color:var(--soft)}
 
-.viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:20px clamp(32px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
-.viz:first-of-type{margin-top:clamp(40px,5vw,64px)}.viz p{font-size:17px;line-height:1.55}
-.viz canvas,footer canvas{position:static;display:block;width:100%;height:240px;touch-action:pan-y}#hear{cursor:ew-resize;border-radius:8px}
+footer canvas{position:static;display:block;width:100%;height:240px;touch-action:pan-y}
 /* experience */
 .xp li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:8px clamp(32px,5vw,80px);padding:clamp(28px,3.4vw,40px) 0;border-top:1px solid var(--line)}
 .xp ol{margin-top:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
@@ -69,7 +66,7 @@ footer h2{font-size:clamp(30px,4vw,54px);max-width:18em;font-weight:500}
 footer nav{margin-top:28px;font-size:18px}footer small{display:block;margin-top:clamp(48px,7vw,88px);color:#aaa;font-size:15px}
 @media(max-width:820px){
  .hero{grid-template-columns:minmax(0,1fr)}.mind{max-height:340px;margin:0 auto}
- .xp li,.app,.viz,footer{grid-template-columns:minmax(0,1fr)}#flow{height:430px}footer canvas{height:260px}
+ .xp li,.app,footer{grid-template-columns:minmax(0,1fr)}footer canvas{height:260px}
  .chat{border-left:0;border-top:1px solid var(--line);min-height:0}.paper{margin:12px;padding:14px 8px}
  .bar nav{gap:6px 16px}.top span{display:none}
 }
@@ -92,10 +89,9 @@ footer nav{margin-top:28px;font-size:18px}footer small{display:block;margin-top:
 <section id="pai">
  <h2>PAI Labs</h2>
  <p class="meta muted">Co-founder and CTO · Toronto · 2026 to now</p>
- <p class="lead">Any song becomes sheet music you can edit by talking to it.</p>
 
  <div class="demo">
-  <div class="top"><b>PaiMusic</b><span class="muted">Mary Had a Little Lamb</span><button id="play">Play</button><button id="again">Replay</button></div>
+  <div class="top"><img class="logo" src="pai-logo.png" width="26" height="26" alt="PaiMusic"><span class="muted">Mary Had a Little Lamb</span><button id="play">Play</button><button id="again">Replay</button></div>
   <div class="app">
    <div class="paper"><h4>Mary Had a Little Lamb</h4><svg id="score" viewBox="0 0 640 200" role="img" aria-label="Piano score, four bars. The left hand changes from held chords to broken chords in eighth notes."></svg></div>
    <div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div class="box">Ask about the music, or ask for a change</div></div>
@@ -103,14 +99,6 @@ footer nav{margin-top:28px;font-size:18px}footer small{display:block;margin-top:
   <p class="note">Simplified demo. The real app is at <a href="https://paimusic.ca">paimusic.ca</a>.</p>
  </div>
 
- <div class="viz">
-  <div><h3>Song in, score out</h3><p class="muted">PaiMusic hears every part and writes it down. 100 users and growing.</p></div>
-  <canvas id="hear" tabindex="0" role="slider" aria-label="Compare the song with its score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></canvas>
- </div>
- <div class="viz">
-  <div><h3>Two people, a team of agents</h3><p class="muted">Claude agents plan, build, test and review. A second model checks every change. We approve at the gates.</p></div>
-  <canvas id="flow" aria-label="Work moving through plan, build, test, review and ship, pausing at two human approval gates."></canvas>
- </div>
  <a class="cta" href="https://paimusic.ca">Try PaiMusic</a>
 </section>
 
@@ -184,7 +172,7 @@ const demo=async()=>{const me=++run;msgs.textContent='';setLH(false);await wait(
  const q=add('me','');for(const ch of 'Make the left hand flow more.'){if(me!==run)return;q.textContent+=ch;await wait(38)}
  await wait(500);const s1=add('step run','Reading the score');await wait(1100);if(me!==run)return;s1.className='step';
  const s2=add('step run','Rewriting the left hand, bars 1 to 4');await wait(500);if(me!==run)return;setLH(true);await wait(1100);s2.className='step';
- if(me!==run)return;add('ai','<small>PaiMusic</small>Here’s the left hand with each chord broken into eighth notes. Press Play to hear it.')};
+ if(me!==run)return;add('ai','<small><img src="pai-logo.png" width="18" height="18" alt="PaiMusic"></small>Here’s the left hand with each chord broken into eighth notes. Press Play to hear it.')};
 $('#again').onclick=()=>{stop();demo()};
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();demo()}},{threshold:.45}).observe($('.demo'));
 
@@ -194,56 +182,6 @@ const stage=(cv,draw)=>{const x=cv.getContext('2d');let w=0,h=0,on=false,raf,las
  const size=()=>{const d=Math.min(devicePixelRatio,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0);if(still)draw(x,w,h,0,0)};
  const loop=n=>{const dt=Math.min(.05,(n-(last||n))/1000);last=n;draw(x,w,h,n/1000,dt);if(on)raf=requestAnimationFrame(loop)};
  new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting&&!still;cancelAnimationFrame(raf);last=0;if(on)raf=requestAnimationFrame(loop)}).observe(cv)};
-
-/* 1. Song in, score out: the same melody as sound on the left and as notation on the right of a handle you can drag. */
-{const cv=$('#hear'),mel=melody.reduce((a,[p,len])=>(a.push([a.t||0,len,P[p][0]]),a.t=(a.t||0)+len,a),[]);let div=.5,goal=null,auto=0;
- const set=v=>{goal=Math.max(.04,Math.min(.96,v));cv.setAttribute('aria-valuenow',Math.round(goal*100))};
- cv.addEventListener('pointermove',e=>set(e.offsetX/cv.clientWidth));cv.addEventListener('pointerleave',()=>goal=null);
- cv.addEventListener('pointerdown',e=>set(e.offsetX/cv.clientWidth));
- cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();set((goal??div)+(e.key==='ArrowLeft'?-.06:.06))}});
- cv.addEventListener('blur',()=>goal=null);
- stage(cv,(x,w,h,t,dt)=>{auto+=dt;div+=((goal??.5+.3*Math.sin(auto*.45))-div)*(still?1:.12);const D=div*w,pad=10,bx=b=>pad+(b+.45)/16*(w-2*pad),sp=Math.min(13,h/13),cy=h/2,y=s=>cy-(s-34)*sp/2;
-  x.clearRect(0,0,w,h);x.fillStyle='#f6f6f6';x.fillRect(0,0,D,h);
-  // sound: bars whose height follows each note's attack and decay
-  x.fillStyle='#111';for(let px=pad;px<D;px+=3){const b=(px-pad)/(w-2*pad)*16-.45;let a=0;for(const [o] of mel){const d=b-o;if(d>0)a+=Math.exp(-d*1.7)*(1-Math.exp(-d*28))}
-   a*=.55+.45*Math.sin(px*.9+t*7)*Math.sin(px*.13-t*2.3);const k=Math.abs(a)*h*.36+1;x.fillRect(px,cy-k,1.6,k*2)}
-  // score: staff and notes, each note popping in as the handle passes it
-  x.strokeStyle='#111';x.lineWidth=.9;for(let i=-2;i<=2;i++){x.beginPath();x.moveTo(D,cy+i*sp);x.lineTo(w-pad,cy+i*sp);x.stroke()}
-  for(const [o,len,s] of mel){const X=bx(o),k=Math.min(1,(X-D)/28);if(k<=0)continue;const Y=y(s);x.save();x.translate(X,Y);x.rotate(-.38);x.scale(k,k);x.beginPath();x.ellipse(0,0,sp*.62,sp*.44,0,0,7);
-   if(len>1){x.lineWidth=1.8;x.stroke()}else x.fill();x.restore();x.lineWidth=1.3;x.globalAlpha=k;x.beginPath();x.moveTo(X-sp*.55,Y+1);x.lineTo(X-sp*.55,Y+sp*3.2);x.stroke();x.globalAlpha=1}
-  // the handle
-  x.fillStyle='#111';x.fillRect(D-.75,0,1.5,h);x.beginPath();x.arc(D,cy,14,0,7);x.fill();x.fillStyle='#fff';
-  for(const s of [-1,1]){x.beginPath();x.moveTo(D+s*3,cy-4.5);x.lineTo(D+s*8,cy);x.lineTo(D+s*3,cy+4.5);x.fill()}
-  x.font='500 14px Geist,system-ui';x.fillStyle='#555';x.textAlign='right';x.fillText('Song',D-22,22);x.textAlign='left';x.fillText('Score',D+22,22)})}
-
-/* 2. Two people, a team of agents: work items flow through the stages, sometimes get sent back by the second model, and wait at the two human gates. */
-{const cv=$('#flow'),N=['Plan','You','Build','Test','Review','You','Ship'],gate=i=>N[i]==='You';let dots=[],spawn=0,flash=[],hover=-1,pts=[],arc;
- const open=(i,t)=>hover===i||((t+(i===5?1.4:0))%2.8)<.75;
- cv.addEventListener('pointermove',e=>{hover=pts.findIndex((p,i)=>gate(i)&&Math.hypot(p[0]-e.offsetX,p[1]-e.offsetY)<34);cv.style.cursor=hover>=0?'pointer':''});
- cv.addEventListener('pointerleave',()=>hover=-1);
- const at=(s,t)=>{const a=pts[s],b=pts[s+1];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
- const onArc=t=>{const [a,c,b]=arc,u=1-t;return[u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]};
- stage(cv,(x,w,h,t,dt)=>{const wide=w>560;pts=N.map((_,i)=>wide?[44+i*(w-88)/6,h*.6]:[w*.38,30+i*(h-60)/6]);
-  arc=wide?[pts[4],[(pts[4][0]+pts[2][0])/2,h*.6-120],pts[2]]:[pts[4],[w*.38+120,(pts[4][1]+pts[2][1])/2],pts[2]];
-  if(still&&!dots.length)dots=[{s:0,t:.5},{s:1,t:1},{s:2,t:.4},{s:4,t:.6,loop:1},{s:4,t:1},{s:5,t:.3}];
-  spawn-=dt;if(spawn<=0){dots.push({s:0,t:0});spawn=1.1}
-  for(const d of dots){if(d.loop){d.t+=dt/1.5;if(d.t>=1){d.loop=0;d.s=2;d.t=0}continue}
-   d.t+=dt/.95;if(d.t<1)continue;const n=d.s+1;
-   if(n===6){d.done=1;flash.push(0);continue}
-   if(gate(n)&&!open(n,t)){d.t=1;continue}
-   if(n===4&&!d.seen&&Math.random()<.35){d.seen=1;d.loop=1;d.t=0;continue}
-   d.s=n;d.t-=1}
-  dots=dots.filter(d=>!d.done);
-  x.clearRect(0,0,w,h);x.strokeStyle='#111';x.lineWidth=1;x.beginPath();x.moveTo(...pts[0]);for(const p of pts)x.lineTo(...p);x.stroke();
-  x.setLineDash([3,4]);x.strokeStyle='#999';x.beginPath();x.moveTo(...arc[0]);x.quadraticCurveTo(...arc[1],...arc[2]);x.stroke();x.setLineDash([]);
-  x.font='500 14px Geist,system-ui';x.textBaseline='middle';
-  pts.forEach((p,i)=>{x.fillStyle='#111';x.strokeStyle='#111';if(gate(i)){const o=open(i,t);x.beginPath();x.arc(...p,12,0,7);x.fillStyle=o?'#111':'#fff';x.fill();x.lineWidth=1.5;x.stroke();x.fillStyle=o?'#fff':'#111';x.font='600 9px Geist,system-ui';x.textAlign='center';x.fillText('YOU',p[0],p[1]+.5);x.font='500 14px Geist,system-ui'}
-   else{x.beginPath();x.arc(...p,5,0,7);x.fill();x.fillStyle='#555';if(wide){x.textAlign='center';x.fillText(N[i],p[0],p[1]+28)}else{x.textAlign='right';x.fillText(N[i],p[0]-20,p[1])}}});
-  x.fillStyle='#999';x.textAlign='center';const m=onArc(.5);x.font='500 13px Geist,system-ui';x.fillText('second model',m[0]+(wide?0:22),m[1]+(wide?-12:0));
-  // queued work waits in a line behind a closed gate
-  const q={};x.fillStyle='#111';
-  for(const d of dots){let p;if(d.loop)p=onArc(d.t);else if(d.t>=1){const k=q[d.s]=(q[d.s]||0)+1,len=Math.hypot(pts[d.s+1][0]-pts[d.s][0],pts[d.s+1][1]-pts[d.s][1]);p=at(d.s,Math.max(0,1-(18+k*9)/len))}else p=at(d.s,d.t);x.beginPath();x.arc(...p,3.4,0,7);x.fill()}
-  flash=flash.map(f=>f+dt).filter(f=>f<.9);for(const f of flash){x.globalAlpha=1-f/.9;x.beginPath();x.arc(...pts[6],5+f*30,0,7);x.lineWidth=1.2;x.stroke()}x.globalAlpha=1})}
 
 /* 3. A handful of people, a whole company: a few points become many, in a sunflower spiral that ripples under the cursor. */
 {const cv=$('#many'),GA=Math.PI*(3-Math.sqrt(5));let age=0,mx=-1e3,my=-1e3;
